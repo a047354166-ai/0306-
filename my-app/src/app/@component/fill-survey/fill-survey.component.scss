@@ -1,0 +1,70 @@
+/* 1. 讓上方基本資料區塊和下方題目區塊「共用」同一個版面設定 */
+.container, .questions-container {
+  width: 750px;       /* 配合你 600px 的輸入框，外框設定稍微寬一點 */
+  max-width: 95%;     /* 避免在手機或小螢幕上破版 */
+  margin: 0 auto;     /* 左右 auto 讓這兩個大區塊在畫面上「置中」 */
+  text-align: left;   /* ⭐️ 最重要的一步：內容一律從左邊開始排！ */
+}
+
+/* 為了讓上方與下方有一點距離，給題目的區塊加上一點 margin-top */
+.questions-container {
+  margin-top: 30px;
+}
+
+/* 2. 把你的四個輸入框樣式合併在一起，照著你設定的寬度與邊距 */
+.name, .email, .phoneNumber, .age {
+  width: 600px;
+  height: 20px;       /* 加上 padding 後實際高度會變高，這是正常的 */
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  padding: 5px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  margin-left: 20px;  /* 你原本設定的左邊距 */
+}
+
+/* 3. (選用) 讓標籤的寬度固定，輸入框就會對得更整齊 */
+.container label {
+  display: inline-block;
+  width: 50px;        /* 讓「名稱：」、「手機：」都佔一樣的寬度 */
+}
+
+/* 按鈕外框置中與間距 */
+.button-group {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 50px;
+}
+
+/* 取消按鈕 (紅色系) */
+.btn-cancel {
+  background-color: #f44336;
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-right: 20px; /* 讓兩個按鈕中間有空隙 */
+  transition: background-color 0.3s;
+}
+.btn-cancel:hover {
+  background-color: #d32f2f; /* 滑鼠移過去變深色 */
+}
+
+/* 確認按鈕 (綠色系) */
+.btn-confirm {
+  background-color: #4caf50;
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+.btn-confirm:hover {
+  background-color: #388e3c;
+}
+
+

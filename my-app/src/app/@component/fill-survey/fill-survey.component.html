@@ -1,0 +1,61 @@
+
+
+<div class="survey-header" style="text-align: center; margin-bottom: 20px;">
+  <h2>{{ surveyTitle }}</h2>
+  <span class="date-range">
+    開放時間：{{ startDate }} ~ {{ endDate }}
+  </span>
+</div>
+
+<div class="container">
+  <label for="name">名稱：</label>
+  <input type="text" id="name" class="name" placeholder="請輸入姓名" [(ngModel)]="userName"><br><br>
+
+  <label for="phoneNumber">手機：</label>
+  <input type="tel" id="phoneNumber" class="phoneNumber" placeholder="請輸入手機號碼" [(ngModel)]="userPhone"><br><br>
+
+  <label for="email">信箱：</label>
+  <input type="email" id="email" class="email" placeholder="請輸入信箱" [(ngModel)]="userEmail"><br><br>
+
+  <label for="age">年齡：</label>
+  <input type="number" id="age" class="age" placeholder="請輸入年齡" [(ngModel)]="userAge"><br><br>
+</div>
+
+<div class="questions-container">
+  <div *ngFor="let q of questions; let i = index" style="margin-bottom: 20px;">
+
+    <p style="font-weight: bold;">
+      {{ i + 1 }}、{{ q.title }}
+      <span *ngIf="q.required" style="color: red;">*</span>
+      <span style="font-size: 0.8em; color: #666;">({{ q.type }})</span>
+    </p>
+
+    <div *ngIf="q.type === '單選題'">
+      <div *ngFor="let opt of q.options">
+        <label>
+          <input type="radio" [(ngModel)]="q.answer" [value]="opt" [name]="'question_' + i">
+          {{ opt }}
+        </label>
+      </div>
+    </div>
+
+    <div *ngIf="q.type === '多選題'">
+      <div *ngFor="let opt of q.options">
+        <label>
+          <input type="checkbox" [name]="'question_' + i" (change)="onCheckboxChange(q, opt, $event)">
+          {{ opt }}
+        </label>
+      </div>
+    </div>
+
+    <div *ngIf="q.type === '簡答題'">
+      <textarea rows="4" cols="50" placeholder="請輸入您的回答" [(ngModel)]="q.answer"></textarea>
+    </div>
+
+  </div>
+</div>
+
+<div class="button-group">
+  <button class="btn-cancel" (click)="onCancel()">取消 (清空)</button>
+  <button class="btn-confirm" (click)="onConfirm()">確認 (送出)</button>
+</div>

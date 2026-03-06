@@ -1,0 +1,72 @@
+/* 固定在左側 */
+:host { display: block; }
+
+.sidebar-container {
+  position: sticky;
+  top: 20px;                 /* 距離頂部固定 */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+/* 每一個選項的容器 */
+.menu-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative; /* 為了讓 label 絕對定位 */
+}
+
+/* --- 圖示方塊 (咖啡色按鈕) --- */
+.icon-box {
+  width: 50px;
+  height: 50px;
+  background-color: #8D5541; /* 圖片中的咖啡色 */
+  color: white;
+  border-radius: 10px;       /* 圓角 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.3); /* 陰影 */
+  transition: transform 0.2s;
+  z-index: 2; /* 確保圖示在文字上面 */
+}
+
+/* mat-icon 大小調整 */
+.icon-box mat-icon {
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+}
+
+/* 滑鼠移過去圖示稍微放大 */
+.menu-item:hover .icon-box {
+  transform: scale(1.05);
+  background-color: #7a4635; /* 顏色變深一點 */
+}
+
+/* --- 文字標籤 (預設隱藏) --- */
+.label-box {
+  position: absolute;
+  left: 45px; /* 從圖示後面滑出來 */
+  background-color: #8D5541;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 5px;
+  white-space: nowrap; /* 文字不換行 */
+  opacity: 0;          /* 隱藏 */
+  visibility: hidden;  /* 隱藏 */
+  transform: translateX(-10px); /* 稍微往左縮一點 */
+  transition: all 0.3s ease-out; /* 動畫效果 */
+  z-index: 1; /* 在圖示下層 */
+  font-weight: bold;
+}
+
+/* --- Hover 效果：顯示文字 --- */
+.menu-item:hover .label-box {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(15px); /* 往右滑出 */
+  left: 50px; /* 定位在圖示右邊 */
+}

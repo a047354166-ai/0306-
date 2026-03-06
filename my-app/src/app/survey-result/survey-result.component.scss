@@ -1,0 +1,73 @@
+/* 共用外框：與你前面設定的 750px 置中對齊保持一致 */
+.read-only-container {
+  width: 750px;
+  max-width: 95%;
+  margin: 20px auto;
+  text-align: left;
+
+  /* 加上淡淡的背景色和內邊距，看起來像一張卡片 */
+  background-color: #f9f9f9;
+  padding: 30px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05); /* 加一點淡淡的陰影 */
+}
+
+/* 每一列資料的間距 */
+.info-row {
+  margin-bottom: 20px;
+  font-size: 18px; /* 字體稍微放大一點，方便閱讀 */
+}
+
+/* 標籤 (名稱、手機等) 固定寬度，讓後面的文字對齊 */
+.info-row label {
+  display: inline-block;
+  width: 60px;
+  font-weight: bold;
+  color: #555;
+}
+
+/* 使用者填寫的內容文字 */
+.info-row span {
+  color: #000;
+  margin-left: 10px;
+}
+
+/* 按鈕區塊置中 */
+.button-group {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 50px;
+}
+
+/* 返回按鈕樣式 (藍色系) */
+.btn-back {
+  background-color: #2196f3;
+  color: white;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.btn-back:hover {
+  background-color: #1976d2; /* 滑鼠移過去變深藍色 */
+}
+
+.btn-submit {
+  background-color: #4caf50; /* 綠色系 */
+  color: white;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+  margin-left: 20px;
+}
+
+.btn-submit:hover {
+  background-color: #388e3c; /* 滑鼠移過去變深綠色 */
+}

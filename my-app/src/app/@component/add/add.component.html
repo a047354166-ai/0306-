@@ -1,0 +1,60 @@
+<div class="page">
+  <app-sidebar class="sidebar"></app-sidebar>
+
+  <main class="content">
+    <header class="page-header">
+      <div>
+        <h1>新增問卷</h1>
+        <p>先填寫基本資料，再設定題目內容</p>
+      </div>
+    </header>
+
+    <div class="step-tabs">
+      <button class="step active" type="button">1 問卷基本資料</button>
+      <button class="step" type="button" disabled>2 問卷題目設定</button>
+    </div>
+
+    <section class="card">
+      <div class="form-group">
+        <label for="surveyName">問卷名稱 <span class="req">*</span></label>
+        <input id="surveyName" type="text" [(ngModel)]="surveyName" placeholder="請輸入問卷名稱（50 字以下）">
+        <div class="hint">建議用清楚的主題名稱，方便後續管理。</div>
+      </div>
+
+      <div class="form-group">
+        <label for="surveyDesc">問卷說明</label>
+        <textarea id="surveyDesc" [(ngModel)]="surveyDesc"
+          placeholder="請輸入問卷說明（300 字以下）" rows="6"></textarea>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="startDate">開始日期 <span class="req">*</span></label>
+          <input id="startDate" type="date" [(ngModel)]="startDate" (ngModelChange)="onStartDateChange()">
+        </div>
+
+        <div class="form-group">
+          <label for="endDate">結束日期 <span class="req">*</span></label>
+          <input id="endDate" type="date" [(ngModel)]="endDate" [min]="startDate">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" type="button" (click)="onCancel()">取消</button>
+        <button class="btn primary" type="button" (click)="onNext()">下一步</button>
+      </div>
+    </section>
+
+    <!-- 錯誤彈窗：保留你的邏輯 -->
+    <div class="modal-overlay" *ngIf="errorMessages.length > 0" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-title">填寫有誤</div>
+    <p *ngFor="let msg of errorMessages">{{ msg }}</p>
+
+    <div class="modal-actions">
+      <button class="close-btn" (click)="closeModal()">確定</button>
+    </div>
+  </div>
+</div>
+  </main>
+</div>

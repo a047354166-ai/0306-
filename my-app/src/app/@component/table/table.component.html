@@ -1,0 +1,127 @@
+
+
+
+
+  <section class="content">
+    <!-- 頂部工具列 -->
+    <div class="topbar">
+      <div class="title">
+        問卷管理
+        <span class="subtitle">建立、發布與管理問卷</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" type="button" (click)="handleLogin()">
+          {{ (authService.isLoggedIn$ | async) ? '登出' : '登入' }}
+        </button>
+
+        <button class="btn danger" type="button" (click)="deleteSelected()">
+          刪除
+        </button>
+
+        <button class="btn primary" type="button" (click)="goCreate()">
+          ＋ 新增問卷
+        </button>
+      </div>
+    </div>
+
+    <!-- 篩選條件（同容器、可換行） -->
+    <div class="card filters">
+      <div class="field">
+        <label>問卷名稱</label>
+        <input type="text" [(ngModel)]="inputData" placeholder="請輸入問卷名稱">
+      </div>
+
+      <div class="field">
+        <label>開始日期</label>
+        <input type="date" [ngModel]="startDate" (ngModelChange)="onStartDateChange($event)">
+      </div>
+
+      <div class="field">
+        <label>結束日期</label>
+        <input type="date" [(ngModel)]="endDate">
+      </div>
+
+      <button class="btn primary" type="button" (click)="onSearch()">查詢</button>
+      <mat-icon
+  fontIcon="delete"
+  (click)="canDelete && deleteSelected()"
+  [style.opacity]="canDelete ? 1 : 0.35"
+  [style.pointerEvents]="canDelete ? 'auto' : 'none'"
+  style="cursor: pointer; margin-left: 10px; color: red;">
+</mat-icon>
+
+
+    </div>
+
+
+  <div class="card table-card">
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z0">
+
+      <ng-container *ngIf="authService.isLoggedIn" matColumnDef="delete">
+        <th mat-header-cell *matHeaderCellDef> 刪除 </th>
+        <td mat-cell *matCellDef="let element">
+          <mat-checkbox
+            [(ngModel)]="element.selected"
+            [disabled]="element.operate !== '編輯'"
+            (click)="$event.stopPropagation()">
+          </mat-checkbox>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="position">
+        <th mat-header-cell *matHeaderCellDef> 編號 </th>
+        <td mat-cell *matCellDef="let element"> {{element.position}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef> 名稱 </th>
+        <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="state">
+        <th mat-header-cell *matHeaderCellDef> 狀態 </th>
+        <td mat-cell *matCellDef="let element" [style.color]="getStateColor(element.state)"> {{element.state}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="startDate">
+        <th mat-header-cell *matHeaderCellDef> 開始時間 </th>
+        <td mat-cell *matCellDef="let element"> {{element.startDate}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="endDate1">
+        <th mat-header-cell *matHeaderCellDef> 結束時間 </th>
+        <td mat-cell *matCellDef="let element"> {{element.endDate1}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="operate">
+        <th mat-header-cell *matHeaderCellDef> 操作 </th>
+        <td mat-cell *matCellDef="let element"> {{element.operate}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="result">
+    <th mat-header-cell *matHeaderCellDef> 結果 </th>
+    <td mat-cell *matCellDef="let element">
+
+      <span *ngIf="element.state === '已結束'"
+            style="cursor: pointer; color: blue; text-decoration: underline;"
+            (click)="viewResult(element)">
+        結果
+      </span>
+
+    </td>
+  </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                  [pageSize]="5"
+                  showFirstLastButtons
+                  aria-label="Select page of periodic elements"
+                  class="page">
+    </mat-paginator>
+  </div>
+  </section>
+

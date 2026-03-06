@@ -1,0 +1,224 @@
+.page {
+  display: grid;
+  grid-template-columns: 90px 1fr;   /* 左側 icon rail + 內容 */
+  gap: 24px;
+  min-height: 100vh;
+  padding: 24px;
+  background: #f6f5f3;
+}
+
+.sidebar { align-self: start; }
+
+.content {
+  max-width: 980px;                 /* 讓表單不要太寬 */
+  width: 100%;
+  margin: 0 auto;                   /* 置中 */
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 12px;
+
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    color: #2b2b2b;
+  }
+  p {
+    margin: 6px 0 0;
+    color: #6b6b6b;
+    font-weight: 600;
+    font-size: 13px;
+  }
+}
+
+.step-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.step {
+  border: 1px solid #e0d6ce;
+  background: #fff;
+  color: #6b6b6b;
+  padding: 10px 14px;
+  border-radius: 12px 12px 0 0;
+  font-weight: 800;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.step.active {
+  background: #8c4738;
+  color: #fff;
+  border-color: #8c4738;
+}
+
+.card {
+  background: #fdfaf8;
+  border: 1px solid #e6dcd5;        /* 原本 4px 太重，改細 */
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+}
+
+.form-group {
+  margin-bottom: 18px;
+
+  label {
+    display: block;
+    font-weight: 900;
+    color: #5d3a2e;
+    margin-bottom: 8px;
+  }
+}
+
+.req { color: #b42318; margin-left: 4px; }
+
+.hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #7a6f67;
+  font-weight: 600;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd2ca;
+  border-radius: 10px;
+  background: #f2f2f2;
+  outline: none;
+  transition: box-shadow .15s ease, border-color .15s ease, background-color .15s ease;
+
+  &:focus {
+    background: #fff;
+    border-color: #8c4738;
+    box-shadow: 0 0 0 4px rgba(140, 71, 56, 0.14);
+  }
+}
+
+.grid-2 {
+
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-right: 50px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #eee3dc;
+}
+
+.btn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-weight: 900;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #52a3ef;
+  color: #fff;
+}
+.btn.primary:hover { background: #014fd7; }
+
+.btn.ghost {
+  background: #fff;
+  border-color: #d8cec4;
+  color: #3b3b3b;
+}
+.btn.ghost:hover { background: #faf7f4; }
+
+/* RWD */
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; }
+  .content { max-width: 100%; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+
+
+/* ===== Error Modal (Add page) ===== */
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(17, 24, 39, 0.45) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 3000 !important;
+  padding: 16px !important;
+}
+
+.modal-content {
+  width: min(460px, 100%);
+  background: #fffaf6;
+  border: 1px solid #e6dcd5;
+  border-radius: 16px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.25);
+  padding: 20px 18px;
+  text-align: left;
+  animation: modalPop 0.18s ease-out;
+  margin-bottom: 130px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #2b2b2b;
+  margin-bottom: 12px;
+}
+
+.modal-content p {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #f0e5dd;
+  color: #7a1f1f;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.close-btn {
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 900;
+  background: #8c4738;
+  color: #fff;
+}
+
+.close-btn:hover { filter: brightness(0.95); }
+.close-btn:active { transform: translateY(1px); }
+
+@keyframes modalPop {
+  from { transform: translateY(8px) scale(0.98); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}

@@ -1,0 +1,58 @@
+
+<div class="survey-header" style="text-align: center; margin-bottom: 20px;">
+  <h2 *ngIf="resultData?.surveyTitle">{{ resultData.surveyTitle }} - 填寫結果</h2>
+  <h2 *ngIf="!resultData?.surveyTitle">問卷填寫結果</h2>
+</div>
+
+<div class="container read-only-container">
+  <h3 style="border-bottom: 2px solid #ccc; padding-bottom: 10px;">填寫人基本資料</h3>
+
+  <div class="info-row">
+    <label>名稱：</label>
+    <span>{{ resultData?.name || '未提供' }}</span>
+  </div>
+
+  <div class="info-row">
+    <label>手機：</label>
+    <span>{{ resultData?.phone || '未提供' }}</span>
+  </div>
+
+  <div class="info-row">
+    <label>信箱：</label>
+    <span>{{ resultData?.email || '未提供' }}</span>
+  </div>
+
+  <div class="info-row">
+    <label>年齡：</label>
+    <span>{{ resultData?.age || '未提供' }}</span>
+  </div>
+</div>
+
+<div class="questions-container read-only-container">
+  <h3 style="border-bottom: 2px solid #ccc; padding-bottom: 10px;">作答內容</h3>
+
+  <div *ngFor="let q of resultData?.questions; let i = index" class="answer-row" style="margin-bottom: 20px;">
+    <p style="font-weight: bold; margin-bottom: 5px; font-size: 16px;">
+      {{ i + 1 }}、{{ q.title }}
+      <span style="font-size: 0.8em; color: #666; font-weight: normal;">({{ q.type }})</span>
+    </p>
+
+    <p class="answer-text" style="margin-top: 5px; color: #2196f3; font-weight: bold; margin-left: 20px;">
+      回答：{{ q.answer || '未作答' }}
+    </p>
+  </div>
+</div>
+
+<div class="button-group">
+  <div class="button-group">
+  <button class="btn-back" (click)="goBack()">回問卷列表</button>
+
+  <button
+    *ngIf="!isReadOnly"
+    class="btn-submit"
+    (click)="submitResult()"
+    style="background-color: green; color: white;">
+    送出並紀錄
+  </button>
+</div>
+</div>

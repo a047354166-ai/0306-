@@ -1,0 +1,52 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="logo">Q</div>
+      <div class="titles">
+        <h1>問卷設計者登入</h1>
+        <p>登入後即可建立、發布與管理問卷</p>
+      </div>
+    </div>
+
+    <form class="form" (ngSubmit)="onLogin()">
+      <div class="field">
+        <label for="email">電子郵件</label>
+        <div class="input-wrap">
+          <span class="icon" aria-hidden="true">✉</span>
+          <input id="email" type="email" placeholder="name@example.com" class="input" [(ngModel)]="email" name="email"/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">密碼</label>
+        <div class="input-wrap">
+          <span class="icon" aria-hidden="true">🔒</span>
+          <input id="password" type="password" placeholder="8–20 字元" class="input" [(ngModel)]="password" name="password"/>
+        </div>
+        <div class="meta">
+          <a class="link" href="javascript:void(0)">忘記密碼？</a>
+        </div>
+      </div>
+
+      <button class="btn-primary" type="submit">登入</button>
+
+      <div class="footer">
+        <span>還沒有帳號？</span>
+        <a class="link" href="javascript:void(0)">申請設計者帳號</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 錯誤彈窗（保留你的邏輯） -->
+<div class="overlay" *ngIf="showError" (click)="closeModal()">
+  <div class="popup" (click)="$event.stopPropagation()">
+    <div class="popup-title">登入失敗</div>
+
+    <div class="error-text" *ngFor="let msg of errorMessages">
+      {{ msg }}
+    </div>
+
+    <button class="close-btn" (click)="closeModal()">確定</button>
+  </div>
+</div>

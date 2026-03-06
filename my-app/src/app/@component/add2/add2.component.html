@@ -1,0 +1,137 @@
+
+<div class="content">
+
+  <div class="topbar">
+  <div class="step-tabs">
+    <a class="step" routerLink="/add">1 問卷基本資料</a>
+    <div class="step active">2 問卷題目設定</div>
+  </div>
+
+  <div class="top-actions">
+    <!-- 編輯模式：顯示返回預覽 -->
+    <button *ngIf="isEditMode"
+            type="button"
+            class="top-btn ghost"
+            (click)="goPreview()">
+      返回預覽
+    </button>
+
+    <!-- 一般模式：顯示回列表與登出 -->
+    <button *ngIf="!isEditMode"
+            type="button"
+            class="top-btn ghost"
+            (click)="goTable()">
+      返回列表頁
+    </button>
+
+    <button type="button"
+            class="top-btn danger"
+            (click)="logout()">
+      登出
+    </button>
+  </div>
+</div>
+
+  <div class="form-wrapper">
+    <div class="survey-header">
+      <h2>{{ surveyTitle }}</h2>
+      <span class="date-range">開放時間：{{ startDate }} ~ {{ endDate }}</span>
+    </div>
+
+    <div class="builder">
+      <!-- 左：題目編輯器 -->
+      <section class="card editor">
+        <div class="card-header">
+          <div class="card-title">題目編輯</div>
+          <div class="card-sub">儲存後會出現在右側列表</div>
+        </div>
+
+        <div class="field">
+          <label>題目</label>
+          <input type="text" [(ngModel)]="questionTitle" placeholder="請輸入題目">
+        </div>
+
+        <div class="row">
+          <label class="inline">必填</label>
+          <label class="switch">
+            <input type="checkbox" [(ngModel)]="isRequired">
+            <span></span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label>題目類型</label>
+          <div class="segmented">
+            <button type="button" [class.active]="currentType==='單選題'" (click)="setType('單選題')">單選題</button>
+            <button type="button" [class.active]="currentType==='多選題'" (click)="setType('多選題')">多選題</button>
+            <button type="button" [class.active]="currentType==='簡答題'" (click)="setType('簡答題')">簡答題</button>
+          </div>
+        </div>
+
+        <ng-container *ngIf="currentType !== '簡答題'">
+          <div class="field">
+            <label>選項</label>
+
+            @for (opt of options; track i; let i = $index) {
+              <div class="option-row">
+                <input type="text" [(ngModel)]="options[i]" placeholder="請輸入選項內容">
+                <button type="button" class="icon-btn" (click)="removeOption(i)" aria-label="移除選項">
+                  <mat-icon fontIcon="remove_circle_outline"></mat-icon>
+                </button>
+              </div>
+            }
+
+            <button type="button" class="btn ghost full" (click)="addOption()">
+              <mat-icon fontIcon="add"></mat-icon>
+              新增選項
+            </button>
+          </div>
+        </ng-container>
+
+        <div class="editor-actions">
+          <button type="button" class="btn primary full" (click)="saveQuestion()">儲存題目</button>
+        </div>
+      </section>
+
+      <!-- 右：題目列表 -->
+      <section class="card list">
+        <div class="card-header list-head">
+          <div class="card-title">題目列表</div>
+          <div class="badge">{{ savedQuestions.length }} 題</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width: 70px;">編號</th>
+                <th>題目</th>
+                <th style="width: 90px;">類型</th>
+                <th style="width: 80px;">必填</th>
+                <th style="width: 80px;">編輯</th>
+                <th style="width: 80px;">刪除</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of savedQuestions; let i = index">
+                <td>{{ item.id }}</td>
+                <td class="title-cell">{{ item.title }}</td>
+                <td>{{ item.type }}</td>
+                <td>{{ item.required ? '是' : '否' }}</td>
+                <td><button type="button" class="link" (click)="editQuestion(i)">編輯</button></td>
+                <td><button type="button" class="link danger" (click)="deleteRow(i)">刪除</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footer-actions">
+          <button type="button" class="btn ghost" routerLink="/add">返回基本資料</button>
+          <button type="button" class="btn primary" (click)="onSend()" [disabled]="savedQuestions.length===0">
+            送出
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

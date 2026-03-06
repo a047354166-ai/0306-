@@ -1,0 +1,154 @@
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;  // 側欄固定寬
+  min-height: 100vh;
+  background: #f6f5f3;
+}
+
+.sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e6e1dd;
+}
+
+.content {
+  padding: 20px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #2b2b2b;
+
+  .subtitle {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b6b6b;
+    margin-top: 4px;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e6e1dd;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+  padding: 16px;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b5b5b;
+  }
+
+  input {
+    width: 220px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 0 10px;
+    outline: none;
+  }
+
+  input:focus {
+    border-color: #8D5541;
+    box-shadow: 0 0 0 3px rgba(141, 85, 65, 0.15);
+  }
+}
+
+.table-card {
+  padding: 0; // 讓表格自己撐滿
+}
+
+table {
+  width: 100%;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.mat-mdc-header-cell {
+  background-color: #8D5541 !important;
+  color: white !important;
+  font-weight: 800 !important;
+}
+
+.mat-mdc-row:hover {
+  background-color: #fdf5f2;
+}
+
+.mat-mdc-paginator {
+  border-top: 1px solid #eee;
+  border-radius: 0 0 14px 14px;
+  background-color: #faf8f6 !important;
+}
+
+/* 按鈕（比只有 icon 更符合可用性） */
+.btn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.btn.primary {
+  background: #8D5541;
+  color: #fff;
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: #d8d1cc;
+  color: #3b3b3b;
+}
+
+.btn.danger {
+  background: #b42318;
+  color: #fff;
+}
+
+/* RWD：小螢幕側欄往上或改抽屜式（先給最簡單版本） */
+@media (max-width: 900px) {
+  .layout {
+  display: grid;
+  grid-template-columns: 88px 1fr; /* 左側按鈕軌道寬度 */
+  gap: 18px;
+  padding: 20px;
+  background: #f6f5f3;
+  min-height: 100vh;
+}
+
+.sidebar { align-self: start; }
+.content { min-width: 0; } /* 避免 table 溢出 */
+}
